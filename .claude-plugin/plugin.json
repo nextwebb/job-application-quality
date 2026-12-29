@@ -6,11 +6,7 @@
     "name": "Nextwebb",
     "url": "https://github.com/nextwebb"
   },
-  "skills": true,
-  "permissions": {
-    "allow": [
-      "Bash(python3:*)",
-      "Bash(git:*)"
-    ]
-  }
+  "skills": [
+    "./.agents/skills"
+  ]
 }

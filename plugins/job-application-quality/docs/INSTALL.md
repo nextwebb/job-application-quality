@@ -117,3 +117,7 @@ python3 scripts/prepare_application_packet.py \
 
 python3 scripts/qa_artifacts.py /tmp/application-packet/manifest.json
 ```
+
+Claude packages expose `./.agents/skills` through the manifest. The session hook
+uses `CLAUDE_PLUGIN_ROOT` in Claude and `PLUGIN_ROOT` in Codex. Validate locally
+with `claude plugin validate .`; validation does not prove a live model run.

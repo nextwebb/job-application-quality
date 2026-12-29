@@ -478,3 +478,7 @@ Project governance and community rules:
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Claude local development: validate with `claude plugin validate .` and load with
+`claude --plugin-dir .`. The manifest exposes the canonical skill directory;
+tool permissions remain controlled by Claude. See [Claude packaging](docs/CLAUDE_PLUGIN.md).

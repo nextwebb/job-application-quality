@@ -112,16 +112,15 @@ def validate_claude_plugin(errors: list[str]) -> None:
         return
 
     plugin = load_json(plugin_path)
-    for key in ("name", "version", "description", "author", "skills", "permissions"):
+    for key in ("name", "version", "description", "author", "skills"):
         if key not in plugin:
             errors.append(f".claude-plugin/plugin.json missing {key}")
     if plugin.get("name") != "job-application-quality":
         errors.append(".claude-plugin/plugin.json name must be job-application-quality")
-    if plugin.get("skills") is not True:
-        errors.append(".claude-plugin/plugin.json skills must be true")
-    permissions = plugin.get("permissions", {}).get("allow", [])
-    if "Bash(python3:*)" not in permissions:
-        errors.append(".claude-plugin/plugin.json must allow Bash(python3:*)")
+    if plugin.get("skills") != ["./.agents/skills"]:
+        errors.append(".claude-plugin/plugin.json skills must reference ./.agents/skills")
+    if "permissions" in plugin:
+        errors.append("Claude plugin permissions are not enforced; omit that field")
 
     marketplace = load_json(marketplace_path)
     plugins = marketplace.get("plugins", [])
@@ -227,7 +226,7 @@ def validate_hooks(errors: list[str]) -> None:
     handler = session_start[0].get("hooks", [{}])[0]
     if handler.get("type") != "command":
         errors.append("hooks/hooks.json SessionStart handler must be a command hook")
-    if "$PLUGIN_ROOT/hooks/session_start_context.py" not in handler.get("command", ""):
+    if "${CLAUDE_PLUGIN_ROOT:-$PLUGIN_ROOT}/hooks/session_start_context.py" not in handler.get("command", ""):
         errors.append("hooks/hooks.json must invoke session_start_context.py via PLUGIN_ROOT")
 
 
