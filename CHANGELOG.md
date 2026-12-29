@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.1 - 2026-12-30
+
 ### Fixed
 
 - Claude skill discovery uses a supported directory path; removed ignored manifest permissions.

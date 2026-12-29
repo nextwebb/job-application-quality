@@ -1,5 +1,9 @@
 # Job Application Quality
 
+**Beta:** local quality checks and synthetic examples. These checks do not verify
+every factual claim or establish customer, hiring, or live Claude model outcomes.
+
+
 [![CI](https://github.com/nextwebb/job-application-quality/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nextwebb/job-application-quality/actions/workflows/ci.yml)
 [![Pages](https://github.com/nextwebb/job-application-quality/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/nextwebb/job-application-quality/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](LICENSE)
