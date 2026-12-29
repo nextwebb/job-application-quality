@@ -1,16 +1,12 @@
 {
   "name": "job-application-quality",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Local-first job application quality gates for truthful packets, manifests, QA, and safe submission workflows.",
   "author": {
     "name": "Nextwebb",
     "url": "https://github.com/nextwebb"
   },
-  "skills": true,
-  "permissions": {
-    "allow": [
-      "Bash(python3:*)",
-      "Bash(git:*)"
-    ]
-  }
+  "skills": [
+    "./.agents/skills"
+  ]
 }

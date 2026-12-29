@@ -44,3 +44,6 @@ These files are safe to update through normal releases.
 - Private resumes, phone numbers, immigration documents, salary history, and application logs do not belong in git.
 - Any new user-layer path must be added to `.gitignore` before release.
 - Scripts must accept explicit paths and avoid cross-tenant discovery.
+
+Claude packaging 0.7.1 changes skill discovery and hook root resolution only;
+the tenant, role and artifact data contracts are unchanged.

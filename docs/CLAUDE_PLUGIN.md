@@ -16,25 +16,15 @@ The `.claude/skills` wrapper points to:
 .agents/skills/job-application-quality/SKILL.md
 ```
 
-## Permissions
+## Local validation and loading
 
-The Claude plugin metadata allows local Python and Git commands:
+The manifest exposes `./.agents/skills`, the canonical skill directory. Tool
+permissions are controlled by Claude itself, not a plugin `permissions` field.
 
-```json
-[
-  "Bash(python3:*)",
-  "Bash(git:*)"
-]
+```bash
+claude plugin validate .
+claude --plugin-dir .
 ```
 
-It does not grant browser automation, email sending, web scraping, or network permissions by default.
-
-## Usage
-
-Open the repository in Claude Code and ask:
-
-```text
-Use job-application-quality to prepare a packet for this tenant profile and role intake.
-```
-
-Claude should load the canonical skill, validate the inputs, run policy gates, prepare a manifest, QA artifacts, and stop before send or final submit.
+The session-start hook resolves `CLAUDE_PLUGIN_ROOT` in Claude, falling back to
+`PLUGIN_ROOT` in Codex. Validation proves package discovery, not model execution.
